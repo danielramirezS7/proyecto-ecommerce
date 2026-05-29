@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Panel de Administración</h1>
+    <nav>
+      <a href="/">Catálogo</a>
+      <a href="/checkout">Checkout</a>
+    </nav>
+  </header>
+
+  <main>
+    <p>Este panel muestra el inventario actual. En un proyecto completo, aquí se gestionarían productos, stock y pedidos.</p>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th></tr>
+      </thead>
+      <tbody id="admin-products"></tbody>
+    </table>
+  </main>
+
+  <script>
+    async function loadAdminProducts() {
+      const response = await fetch('/api/products');
+      const products = await response.json();
+      const tbody = document.getElementById('admin-products');
+      tbody.innerHTML = products.map(product => `
+        <tr>
+          <td>${product.id}</td>
+          <td>${product.name}</td>
+          <td>${product.category}</td>
+          <td>€${product.price}</td>
+          <td>${product.stock}</td>
+        </tr>
+      `).join('');
+    }
+    loadAdminProducts();
+  </script>
+</body>
+</html>

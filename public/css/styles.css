@@ -1,0 +1,124 @@
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  background: #f7f7f7;
+  color: #333;
+}
+
+header {
+  background: #20232a;
+  color: #fff;
+  padding: 16px 24px;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+}
+
+nav {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #61dafb;
+  text-decoration: none;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  padding: 24px;
+}
+
+.catalog, .cart-panel {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.product-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.product-card {
+  border: 1px solid #ddd;
+  padding: 16px;
+  border-radius: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.product-card button,
+button {
+  background: #20232a;
+  border: none;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.product-card button:hover,
+button:hover {
+  background: #111316;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  gap: 8px;
+  align-items: center;
+}
+
+.cart-summary {
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+.login-section,
+.checkout-form {
+  background: #fff;
+  padding: 20px;
+  margin: 0 24px 24px;
+  border-radius: 10px;
+}
+
+label {
+  display: block;
+  margin-top: 14px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.status {
+  margin-top: 12px;
+}
+
+.status.success {
+  color: #0b6623;
+}
+
+.status.error {
+  color: #c00;
+}
+
+@media (max-width: 860px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Checkout</h1>
+    <nav>
+      <a href="/">Catálogo</a>
+      <a href="/admin">Administrador</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="checkout-form">
+      <h2>Datos de envío</h2>
+      <form id="checkout-form">
+        <label>Correo electrónico</label>
+        <input type="email" name="email" required>
+
+        <label>Dirección</label>
+        <input type="text" name="address" required>
+
+        <label>Método de pago</label>
+        <select name="paymentMethod" required>
+          <option value="Tarjeta">Tarjeta</option>
+          <option value="Transferencia">Transferencia</option>
+          <option value="Contra entrega">Contra entrega</option>
+        </select>
+
+        <button type="submit">Finalizar pedido</button>
+      </form>
+      <div id="checkout-status" class="status"></div>
+    </section>
+  </main>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
